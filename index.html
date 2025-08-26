@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقع مشتريات</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+}
+header {
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 24px;
+}
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+.item {
+    width: 100%;
+    background-color: white;
+    padding: 15px;
+    box-sizing: border-box;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+input[type="text"], input[type="number"] {
+    width: 90%;
+    padding: 10px;
+    margin: 5px 0;
+    box-sizing: border-box;
+    border-radius: 5px;
+    border: 1px solid #aaa;
+}
+button {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+button:hover {
+    background-color: #45a049;
+}
+@media (max-width: 600px) {
+    .container {
+        padding: 10px;
+    }
+    input[type="text"], input[type="number"] {
+        width: 100%;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>موقع مشتريات</header>
+
+<div class="container">
+    <div class="item">
+        <h3>الصنف 1</h3>
+        <p>الوصف أو السعر هنا</p>
+    </div>
+    <div class="item">
+        <h3>الصنف 2</h3>
+        <p>الوصف أو السعر هنا</p>
+    </div>
+    <div class="item">
+        <h3>الصنف 3</h3>
+        <p>الوصف أو السعر هنا</p>
+    </div>
+
+    <input type="text" placeholder="أدخل اسم الصنف">
+    <input type="number" placeholder="أدخل السعر">
+    <button onclick="addItem()">إضافة صنف</button>
+</div>
+
+<script>
+function addItem() {
+    const container = document.querySelector('.container');
+    const nameInput = container.querySelector('input[type="text"]');
+    const priceInput = container.querySelector('input[type="number"]');
+
+    if(nameInput.value && priceInput.value) {
+        const newItem = document.createElement('div');
+        newItem.classList.add('item');
+        newItem.innerHTML = `<h3>${nameInput.value}</h3><p>السعر: ${priceInput.value}</p>`;
+        container.insertBefore(newItem, nameInput.parentElement.lastElementChild);
+        nameInput.value = '';
+        priceInput.value = '';
+    } else {
+        alert('من فضلك أدخل الاسم والسعر');
+    }
+}
+</script>
+
+</body>
+</html>
